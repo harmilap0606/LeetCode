@@ -1,0 +1,42 @@
+class Solution {
+    public int rob(int[] nums) {
+
+        //  0 to n-2
+        // 1 to n-1
+
+        // ans = max(case 1, case 2)
+
+        int n = nums.length;
+
+        if(n==1) {
+            return nums[0];
+        }
+
+        int case1 = robL(nums,0,n-2);
+        int case2 = robL(nums,1,n-1);
+
+        return Math.max(case1,case2);
+
+
+        
+    }
+
+
+    public int robL(int[] nums , int start , int end) {
+        int prev2 = 0;
+        int prev1 = 0;
+
+        
+        for(int i = start ; i <= end ; i++){
+            int pick = nums[i]+prev2;
+            int n_pick = prev1;
+            int curr = Math.max(pick,n_pick);
+            prev2 = prev1;
+            prev1=curr;
+            
+        }
+        
+        return prev1;
+        
+    }
+}
