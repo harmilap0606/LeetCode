@@ -1,38 +1,64 @@
 class Solution {
-    public int numIslands(char[][] grid) {
-        int rows = grid.length;
-        int col = grid[0].length;
-        int count = 0;
+    static class Pair{
+        int first;
+        int second;
 
-        for(int i = 0 ; i < rows ; i ++){
-            for(int j = 0 ; j < col ; j ++){
-                if (grid[i][j] == '1') {
-                    count++;
-                    dfs(grid, i, j);
-                }
-
+        Pair(int f, int s){
+            this.first = f;
+            this.second = s;
         }
     }
 
-    return count;
+    static void bfs(int ro , int co , int[][] vis , char[][] grid){
+        Queue<Pair> q = new LinkedList<Pair>();
+
+        int n = grid.length;
+        int m = grid[0].length;
+
+        q.add(new Pair(ro,co));
+
+
+        while(!q.isEmpty()) {
+            int f = q.peek().first;
+            int s = q.peek().second;
+
+            q.remove() ;
+
+            int[] dRow = {-1, 1, 0, 0};
+int[] dCol = {0, 0, -1, 1};
+
+for (int i = 0; i < 4; i++) {
+    int nrow = f + dRow[i];
+    int ncol = s + dCol[i];
+    if (nrow >= 0 && nrow < n && ncol >= 0 && ncol < m && vis[nrow][ncol] == 0 && grid[nrow][ncol] == '1') {
+        vis[nrow][ncol] = 1;
+        q.add(new Pair(nrow, ncol));
+    }
 }
-
-
-
-public void dfs(char[][] grid , int r , int c){
-    int rows = grid.length;
-    int col = grid[0].length;
-
-    if(r<0 || c <0 || r>=rows ||  c>=col || grid[r][c]=='0'){
-        return;
+        }
     }
 
-    grid[r][c]='0';
-    dfs(grid,r+1,c);
-    dfs(grid,r-1,c);
-    dfs(grid,r,c+1);
-    dfs(grid,r,c-1);
 
-}
+    public int numIslands(char[][] grid) {
 
+        int n = grid.length;
+        int m = grid[0].length;
+
+        int[][] vis = new int[n][m];
+
+        int cnt = 0;
+
+        for(int i = 0 ; i < n ; i++){
+            for(int j = 0 ; j < m ; j++){
+
+                if(grid[i][j]=='1' && vis[i][j]==0){
+                    cnt++;
+                    bfs(i,j,vis,grid);
+                }
+            }
+        }
+
+        return cnt;
+        
+    }
 }
